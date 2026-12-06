@@ -1,0 +1,2112 @@
+{
+  "tool": "FirmwareLens",
+  "version": "1.0.0",
+  "image": {
+    "filename": "dump_z43q.bin",
+    "size_bytes": 16777216,
+    "size_mib": 16.0,
+    "sha256": "b95db3addcb9751fad03e1d208f0fd6b95c3aeabf11572cc86585105491f9ac9",
+    "overall_entropy": 6.5311,
+    "partition_source_note": "From supplied boot log; the global partition may overlap subpartitions."
+  },
+  "bootlog": {
+    "present": true,
+    "partition_map": [
+      {
+        "name": "global",
+        "start": 0,
+        "end": 16777216,
+        "source": "boot log (kernel MTD)",
+        "offset_hex": "0x00000000",
+        "end_hex": "0x01000000",
+        "size": 16777216,
+        "size_kib": 16384.0,
+        "entropy": 6.5311,
+        "sha256": "b95db3addcb9751fad03e1d208f0fd6b95c3aeabf11572cc86585105491f9ac9",
+        "erased_fraction": 0.2914
+      },
+      {
+        "name": "boot",
+        "start": 0,
+        "end": 327680,
+        "source": "boot log (kernel MTD)",
+        "offset_hex": "0x00000000",
+        "end_hex": "0x00050000",
+        "size": 327680,
+        "size_kib": 320.0,
+        "entropy": 6.2775,
+        "sha256": "7978d3b771be24cb0916c7c0f9784a4258693feaebff7d55b49c765e25f472aa",
+        "erased_fraction": 0.0387
+      },
+      {
+        "name": "dtb",
+        "start": 327680,
+        "end": 393216,
+        "source": "boot log (kernel MTD)",
+        "offset_hex": "0x00050000",
+        "end_hex": "0x00060000",
+        "size": 65536,
+        "size_kib": 64.0,
+        "entropy": 3.6757,
+        "sha256": "d84004f53374bdc3b21fbbce197186491ebfe63c34cdf50b1da73228a33d8cba",
+        "erased_fraction": 0.65
+      },
+      {
+        "name": "kernel",
+        "start": 393216,
+        "end": 3604480,
+        "source": "boot log (kernel MTD)",
+        "offset_hex": "0x00060000",
+        "end_hex": "0x00370000",
+        "size": 3211264,
+        "size_kib": 3136.0,
+        "entropy": 7.9118,
+        "sha256": "66dd5d638e581ac22dafe53271bb245a3dd499159ece63764f8317e15243c965",
+        "erased_fraction": 0.0415
+      },
+      {
+        "name": "rootfs",
+        "start": 3604480,
+        "end": 5242880,
+        "source": "boot log (kernel MTD)",
+        "offset_hex": "0x00370000",
+        "end_hex": "0x00500000",
+        "size": 1638400,
+        "size_kib": 1600.0,
+        "entropy": 7.9932,
+        "sha256": "d707b40510132b6d73d38d09b062e4f416db1bbb552d732ca2e0a58d1f87e92a",
+        "erased_fraction": 0.0113
+      },
+      {
+        "name": "app",
+        "start": 5242880,
+        "end": 16384000,
+        "source": "boot log (kernel MTD)",
+        "offset_hex": "0x00500000",
+        "end_hex": "0x00FA0000",
+        "size": 11141120,
+        "size_kib": 10880.0,
+        "entropy": 5.8179,
+        "sha256": "d58819fc777499300b082aaa75738d5f364328d93026b7d7dd570a1f9ace43b9",
+        "erased_fraction": 0.3932
+      },
+      {
+        "name": "config",
+        "start": 16384000,
+        "end": 16777216,
+        "source": "boot log (kernel MTD)",
+        "offset_hex": "0x00FA0000",
+        "end_hex": "0x01000000",
+        "size": 393216,
+        "size_kib": 384.0,
+        "entropy": 2.4707,
+        "sha256": "8c5351b85d516ca143dbc4463ca143bca8d1be12c48af65002bd951797e6aaab",
+        "erased_fraction": 0.7681
+      }
+    ],
+    "facts": {
+      "soc_board": "IPCAM RTS3917",
+      "machine_model": "RTS3917N EVB",
+      "cpu": "ARM Cortex-A @ 800M",
+      "u_boot": "2020.04 (Aug 27 2025 - 09:54:23 +0800)",
+      "linux": "5.4.289",
+      "spi_flash": "W25Q128FV with page size 256 Bytes, erase size 64 KiB, total 16 MiB",
+      "memory": "64 MiB @ 1200 MHz",
+      "kernel_cmdline": "console=ttyS1,57600 init=/bin/sh earlyprintk psci=enable root=/dev/mtdblock4 rootfstype=squashfs user_debug=31",
+      "rtc_time": "2023-06-25T07:36:09",
+      "rom_secure_boot_reported": true,
+      "trusted_firmware_reported": true,
+      "fit_signature_verified_log": true,
+      "dm_crypt_root": true,
+      "dm_verity_root": true,
+      "dm_crypt_app": true,
+      "dm_verity_app": true,
+      "jffs2_config_mount": true,
+      "early_urandom_warning": true,
+      "uart_boot_interaction": true,
+      "flash_environment_bad_crc": true,
+      "sd_mmc_error": true,
+      "wireless_regdb_failed": true,
+      "u_boot_reported_kernel_created": "2025-10-09   7:54:59 UTC",
+      "u_boot_kernel_signature_sha256": "d3fb42f85df37868fff9e589d1675f0f74324f8ca2886277c8b7d18b604d1e22"
+    },
+    "notices": [
+      "Early urandom warnings appear; this is not proof of predictable cryptographic keys.",
+      "Interactive bootloader commands appear; serial interaction alone does not prove a memory-disclosure CVE.",
+      "Stored U-Boot environment CRC failed; the cause is unknown.",
+      "MMC initialization failed during captured boot; no SD card could explain this."
+    ]
+  },
+  "partitions": [
+    {
+      "name": "global",
+      "start": 0,
+      "end": 16777216,
+      "source": "boot log (kernel MTD)",
+      "offset_hex": "0x00000000",
+      "end_hex": "0x01000000",
+      "size": 16777216,
+      "size_kib": 16384.0,
+      "entropy": 6.5311,
+      "sha256": "b95db3addcb9751fad03e1d208f0fd6b95c3aeabf11572cc86585105491f9ac9",
+      "erased_fraction": 0.2914
+    },
+    {
+      "name": "boot",
+      "start": 0,
+      "end": 327680,
+      "source": "boot log (kernel MTD)",
+      "offset_hex": "0x00000000",
+      "end_hex": "0x00050000",
+      "size": 327680,
+      "size_kib": 320.0,
+      "entropy": 6.2775,
+      "sha256": "7978d3b771be24cb0916c7c0f9784a4258693feaebff7d55b49c765e25f472aa",
+      "erased_fraction": 0.0387
+    },
+    {
+      "name": "dtb",
+      "start": 327680,
+      "end": 393216,
+      "source": "boot log (kernel MTD)",
+      "offset_hex": "0x00050000",
+      "end_hex": "0x00060000",
+      "size": 65536,
+      "size_kib": 64.0,
+      "entropy": 3.6757,
+      "sha256": "d84004f53374bdc3b21fbbce197186491ebfe63c34cdf50b1da73228a33d8cba",
+      "erased_fraction": 0.65
+    },
+    {
+      "name": "kernel",
+      "start": 393216,
+      "end": 3604480,
+      "source": "boot log (kernel MTD)",
+      "offset_hex": "0x00060000",
+      "end_hex": "0x00370000",
+      "size": 3211264,
+      "size_kib": 3136.0,
+      "entropy": 7.9118,
+      "sha256": "66dd5d638e581ac22dafe53271bb245a3dd499159ece63764f8317e15243c965",
+      "erased_fraction": 0.0415
+    },
+    {
+      "name": "rootfs",
+      "start": 3604480,
+      "end": 5242880,
+      "source": "boot log (kernel MTD)",
+      "offset_hex": "0x00370000",
+      "end_hex": "0x00500000",
+      "size": 1638400,
+      "size_kib": 1600.0,
+      "entropy": 7.9932,
+      "sha256": "d707b40510132b6d73d38d09b062e4f416db1bbb552d732ca2e0a58d1f87e92a",
+      "erased_fraction": 0.0113
+    },
+    {
+      "name": "app",
+      "start": 5242880,
+      "end": 16384000,
+      "source": "boot log (kernel MTD)",
+      "offset_hex": "0x00500000",
+      "end_hex": "0x00FA0000",
+      "size": 11141120,
+      "size_kib": 10880.0,
+      "entropy": 5.8179,
+      "sha256": "d58819fc777499300b082aaa75738d5f364328d93026b7d7dd570a1f9ace43b9",
+      "erased_fraction": 0.3932
+    },
+    {
+      "name": "config",
+      "start": 16384000,
+      "end": 16777216,
+      "source": "boot log (kernel MTD)",
+      "offset_hex": "0x00FA0000",
+      "end_hex": "0x01000000",
+      "size": 393216,
+      "size_kib": 384.0,
+      "entropy": 2.4707,
+      "sha256": "8c5351b85d516ca143dbc4463ca143bca8d1be12c48af65002bd951797e6aaab",
+      "erased_fraction": 0.7681
+    }
+  ],
+  "magic": [
+    {
+      "format": "FDT / FIT",
+      "count": 5,
+      "first_offsets": [
+        "0x0002CEEC",
+        "0x0002DCA8",
+        "0x0004E850",
+        "0x00050000",
+        "0x00060000"
+      ],
+      "note": "Magic-byte candidates; individual hits may be false positives."
+    },
+    {
+      "format": "ELF executable",
+      "count": 1,
+      "first_offsets": [
+        "0x00006F20"
+      ],
+      "note": "Magic-byte candidates; individual hits may be false positives."
+    }
+  ],
+  "fit": {
+    "fdt_containers": [
+      {
+        "offset": 321616,
+        "offset_hex": "0x0004E850",
+        "size": 1096,
+        "node_count": 3
+      },
+      {
+        "offset": 327680,
+        "offset_hex": "0x00050000",
+        "size": 23003,
+        "node_count": 6
+      },
+      {
+        "offset": 393216,
+        "offset_hex": "0x00060000",
+        "size": 3090312,
+        "node_count": 6
+      }
+    ],
+    "public_keys": [
+      {
+        "fdt_offset": "0x0004E850",
+        "node": "/signature/key-verity_key1",
+        "modulus_bits": 2048,
+        "exponent": 65041,
+        "public_key_fingerprint": "17eb93cc41bdfa8421ee"
+      }
+    ],
+    "fit_images": [
+      {
+        "offset": 327680,
+        "offset_hex": "0x00050000",
+        "container_size": 23003,
+        "timestamp_utc": "2025-09-06 01:27:05 UTC",
+        "images": [
+          {
+            "name": "fdt-1",
+            "description": "FDT blob",
+            "size": 21200,
+            "sha256": "ff650f6d445e9a20707dc8cf72579f8578e262bb2374a83f2966988d0c26ed90",
+            "starts_with_fdt_magic": false,
+            "entropy": 7.9899,
+            "signature_algo": "sha256,rsa2048",
+            "signature_status": "verified",
+            "hash_checks": [],
+            "signature_sha256": "8cd38f2b0c48b5911b4410cd70c30bb4609b863f51b1e16c4b9ea45f3d0b32af"
+          }
+        ]
+      },
+      {
+        "offset": 393216,
+        "offset_hex": "0x00060000",
+        "container_size": 3090312,
+        "timestamp_utc": "2025-09-06 01:27:05 UTC",
+        "images": [
+          {
+            "name": "kernel-1",
+            "description": "Linux kernel",
+            "size": 3088416,
+            "sha256": "810f3d6edc23724c82343f1af7c35f9e69250c5169b5ccc99351c55e60d3272b",
+            "starts_with_fdt_magic": false,
+            "entropy": 7.9993,
+            "signature_algo": "sha256,rsa2048",
+            "signature_status": "verified",
+            "hash_checks": [],
+            "signature_sha256": "d3fb42f85df37868fff9e589d1675f0f74324f8ca2886277c8b7d18b604d1e22"
+          }
+        ]
+      }
+    ]
+  },
+  "jffs2": {
+    "node_total": 394,
+    "crc_valid_count": 394,
+    "invalid_magic_candidates": 45,
+    "crc_valid_obsolete_data_records": 341,
+    "node_counts": [
+      {
+        "kind": "cleanmarker",
+        "obsolete": false,
+        "count": 4
+      },
+      {
+        "kind": "cleanmarker",
+        "obsolete": true,
+        "count": 2
+      },
+      {
+        "kind": "dirent",
+        "obsolete": false,
+        "count": 7
+      },
+      {
+        "kind": "dirent",
+        "obsolete": true,
+        "count": 7
+      },
+      {
+        "kind": "inode",
+        "obsolete": false,
+        "count": 40
+      },
+      {
+        "kind": "inode",
+        "obsolete": true,
+        "count": 334
+      }
+    ],
+    "files": [
+      {
+        "path": "/conf_key_1",
+        "inode": 37,
+        "size": 64,
+        "filename_keyword_indicators": [
+          "key"
+        ],
+        "note": "A filename indicator is not proof of an exposed credential."
+      },
+      {
+        "path": "/cpplus",
+        "inode": 38,
+        "size": 0,
+        "filename_keyword_indicators": [],
+        "note": ""
+      },
+      {
+        "path": "/cpplus/cpplus_config.json",
+        "inode": 39,
+        "size": 251,
+        "filename_keyword_indicators": [
+          "config"
+        ],
+        "note": "A filename indicator is not proof of an exposed credential."
+      },
+      {
+        "path": "/cpplus/thing_enckey.db",
+        "inode": 40,
+        "size": 16,
+        "filename_keyword_indicators": [
+          "key",
+          "db"
+        ],
+        "note": "A filename indicator is not proof of an exposed credential."
+      },
+      {
+        "path": "/cpplus/thing_user.db",
+        "inode": 41,
+        "size": 30576,
+        "filename_keyword_indicators": [
+          "user",
+          "db"
+        ],
+        "note": "A filename indicator is not proof of an exposed credential."
+      },
+      {
+        "path": "/factory.json",
+        "inode": 5,
+        "size": 1281,
+        "filename_keyword_indicators": [
+          "factory"
+        ],
+        "note": "A filename indicator is not proof of an exposed credential."
+      },
+      {
+        "path": "/gv.json",
+        "inode": 9,
+        "size": 61,
+        "filename_keyword_indicators": [],
+        "note": ""
+      }
+    ],
+    "historical_names": [
+      "conf_key_2",
+      "cpty_register_success"
+    ],
+    "limits": "JFFS2 node/filename metadata only. Old node contents and credentials are not exported."
+  },
+  "entropy_blocks": [
+    {
+      "offset": 0,
+      "offset_hex": "0x00000000",
+      "entropy": 5.422,
+      "erased_fraction": 0.0355
+    },
+    {
+      "offset": 65536,
+      "offset_hex": "0x00010000",
+      "entropy": 6.1867,
+      "erased_fraction": 0.035
+    },
+    {
+      "offset": 131072,
+      "offset_hex": "0x00020000",
+      "entropy": 6.1174,
+      "erased_fraction": 0.0432
+    },
+    {
+      "offset": 196608,
+      "offset_hex": "0x00030000",
+      "entropy": 6.6136,
+      "erased_fraction": 0.0208
+    },
+    {
+      "offset": 262144,
+      "offset_hex": "0x00040000",
+      "entropy": 5.5533,
+      "erased_fraction": 0.059
+    },
+    {
+      "offset": 327680,
+      "offset_hex": "0x00050000",
+      "entropy": 3.6757,
+      "erased_fraction": 0.65
+    },
+    {
+      "offset": 393216,
+      "offset_hex": "0x00060000",
+      "entropy": 7.9963,
+      "erased_fraction": 0.0032
+    },
+    {
+      "offset": 458752,
+      "offset_hex": "0x00070000",
+      "entropy": 7.997,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 524288,
+      "offset_hex": "0x00080000",
+      "entropy": 7.997,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 589824,
+      "offset_hex": "0x00090000",
+      "entropy": 7.9975,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 655360,
+      "offset_hex": "0x000A0000",
+      "entropy": 7.9974,
+      "erased_fraction": 0.0043
+    },
+    {
+      "offset": 720896,
+      "offset_hex": "0x000B0000",
+      "entropy": 7.9967,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 786432,
+      "offset_hex": "0x000C0000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0043
+    },
+    {
+      "offset": 851968,
+      "offset_hex": "0x000D0000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 917504,
+      "offset_hex": "0x000E0000",
+      "entropy": 7.9974,
+      "erased_fraction": 0.0042
+    },
+    {
+      "offset": 983040,
+      "offset_hex": "0x000F0000",
+      "entropy": 7.997,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 1048576,
+      "offset_hex": "0x00100000",
+      "entropy": 7.9968,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 1114112,
+      "offset_hex": "0x00110000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0043
+    },
+    {
+      "offset": 1179648,
+      "offset_hex": "0x00120000",
+      "entropy": 7.9975,
+      "erased_fraction": 0.0046
+    },
+    {
+      "offset": 1245184,
+      "offset_hex": "0x00130000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 1310720,
+      "offset_hex": "0x00140000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0042
+    },
+    {
+      "offset": 1376256,
+      "offset_hex": "0x00150000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0041
+    },
+    {
+      "offset": 1441792,
+      "offset_hex": "0x00160000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0035
+    },
+    {
+      "offset": 1507328,
+      "offset_hex": "0x00170000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 1572864,
+      "offset_hex": "0x00180000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0036
+    },
+    {
+      "offset": 1638400,
+      "offset_hex": "0x00190000",
+      "entropy": 7.9968,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 1703936,
+      "offset_hex": "0x001A0000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 1769472,
+      "offset_hex": "0x001B0000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 1835008,
+      "offset_hex": "0x001C0000",
+      "entropy": 7.9974,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 1900544,
+      "offset_hex": "0x001D0000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0043
+    },
+    {
+      "offset": 1966080,
+      "offset_hex": "0x001E0000",
+      "entropy": 7.9976,
+      "erased_fraction": 0.0043
+    },
+    {
+      "offset": 2031616,
+      "offset_hex": "0x001F0000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.0046
+    },
+    {
+      "offset": 2097152,
+      "offset_hex": "0x00200000",
+      "entropy": 7.9975,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 2162688,
+      "offset_hex": "0x00210000",
+      "entropy": 7.9965,
+      "erased_fraction": 0.0035
+    },
+    {
+      "offset": 2228224,
+      "offset_hex": "0x00220000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 2293760,
+      "offset_hex": "0x00230000",
+      "entropy": 7.9967,
+      "erased_fraction": 0.0042
+    },
+    {
+      "offset": 2359296,
+      "offset_hex": "0x00240000",
+      "entropy": 7.9974,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 2424832,
+      "offset_hex": "0x00250000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0043
+    },
+    {
+      "offset": 2490368,
+      "offset_hex": "0x00260000",
+      "entropy": 7.9975,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 2555904,
+      "offset_hex": "0x00270000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 2621440,
+      "offset_hex": "0x00280000",
+      "entropy": 7.9975,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 2686976,
+      "offset_hex": "0x00290000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 2752512,
+      "offset_hex": "0x002A0000",
+      "entropy": 7.997,
+      "erased_fraction": 0.0036
+    },
+    {
+      "offset": 2818048,
+      "offset_hex": "0x002B0000",
+      "entropy": 7.9976,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 2883584,
+      "offset_hex": "0x002C0000",
+      "entropy": 7.9969,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 2949120,
+      "offset_hex": "0x002D0000",
+      "entropy": 7.9975,
+      "erased_fraction": 0.0034
+    },
+    {
+      "offset": 3014656,
+      "offset_hex": "0x002E0000",
+      "entropy": 7.9966,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 3080192,
+      "offset_hex": "0x002F0000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 3145728,
+      "offset_hex": "0x00300000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.0041
+    },
+    {
+      "offset": 3211264,
+      "offset_hex": "0x00310000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 3276800,
+      "offset_hex": "0x00320000",
+      "entropy": 7.997,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 3342336,
+      "offset_hex": "0x00330000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0041
+    },
+    {
+      "offset": 3407872,
+      "offset_hex": "0x00340000",
+      "entropy": 7.9968,
+      "erased_fraction": 0.0036
+    },
+    {
+      "offset": 3473408,
+      "offset_hex": "0x00350000",
+      "entropy": 1.7781,
+      "erased_fraction": 0.8461
+    },
+    {
+      "offset": 3538944,
+      "offset_hex": "0x00360000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 3604480,
+      "offset_hex": "0x00370000",
+      "entropy": 7.9967,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 3670016,
+      "offset_hex": "0x00380000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0037
+    },
+    {
+      "offset": 3735552,
+      "offset_hex": "0x00390000",
+      "entropy": 7.997,
+      "erased_fraction": 0.0037
+    },
+    {
+      "offset": 3801088,
+      "offset_hex": "0x003A0000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 3866624,
+      "offset_hex": "0x003B0000",
+      "entropy": 7.9976,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 3932160,
+      "offset_hex": "0x003C0000",
+      "entropy": 7.9975,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 3997696,
+      "offset_hex": "0x003D0000",
+      "entropy": 7.9976,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 4063232,
+      "offset_hex": "0x003E0000",
+      "entropy": 7.9974,
+      "erased_fraction": 0.0034
+    },
+    {
+      "offset": 4128768,
+      "offset_hex": "0x003F0000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.0037
+    },
+    {
+      "offset": 4194304,
+      "offset_hex": "0x00400000",
+      "entropy": 7.9974,
+      "erased_fraction": 0.0036
+    },
+    {
+      "offset": 4259840,
+      "offset_hex": "0x00410000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 4325376,
+      "offset_hex": "0x00420000",
+      "entropy": 7.9975,
+      "erased_fraction": 0.0043
+    },
+    {
+      "offset": 4390912,
+      "offset_hex": "0x00430000",
+      "entropy": 7.9976,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 4456448,
+      "offset_hex": "0x00440000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 4521984,
+      "offset_hex": "0x00450000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0043
+    },
+    {
+      "offset": 4587520,
+      "offset_hex": "0x00460000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 4653056,
+      "offset_hex": "0x00470000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.0042
+    },
+    {
+      "offset": 4718592,
+      "offset_hex": "0x00480000",
+      "entropy": 7.997,
+      "erased_fraction": 0.0042
+    },
+    {
+      "offset": 4784128,
+      "offset_hex": "0x00490000",
+      "entropy": 7.9969,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 4849664,
+      "offset_hex": "0x004A0000",
+      "entropy": 7.9974,
+      "erased_fraction": 0.0036
+    },
+    {
+      "offset": 4915200,
+      "offset_hex": "0x004B0000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 4980736,
+      "offset_hex": "0x004C0000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 5046272,
+      "offset_hex": "0x004D0000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0036
+    },
+    {
+      "offset": 5111808,
+      "offset_hex": "0x004E0000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 5177344,
+      "offset_hex": "0x004F0000",
+      "entropy": 7.1707,
+      "erased_fraction": 0.1905
+    },
+    {
+      "offset": 5242880,
+      "offset_hex": "0x00500000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0043
+    },
+    {
+      "offset": 5308416,
+      "offset_hex": "0x00510000",
+      "entropy": 7.9974,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 5373952,
+      "offset_hex": "0x00520000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 5439488,
+      "offset_hex": "0x00530000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 5505024,
+      "offset_hex": "0x00540000",
+      "entropy": 7.997,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 5570560,
+      "offset_hex": "0x00550000",
+      "entropy": 7.997,
+      "erased_fraction": 0.0037
+    },
+    {
+      "offset": 5636096,
+      "offset_hex": "0x00560000",
+      "entropy": 7.9974,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 5701632,
+      "offset_hex": "0x00570000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 5767168,
+      "offset_hex": "0x00580000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.0042
+    },
+    {
+      "offset": 5832704,
+      "offset_hex": "0x00590000",
+      "entropy": 7.9969,
+      "erased_fraction": 0.0037
+    },
+    {
+      "offset": 5898240,
+      "offset_hex": "0x005A0000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 5963776,
+      "offset_hex": "0x005B0000",
+      "entropy": 7.9974,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 6029312,
+      "offset_hex": "0x005C0000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.0043
+    },
+    {
+      "offset": 6094848,
+      "offset_hex": "0x005D0000",
+      "entropy": 7.9969,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 6160384,
+      "offset_hex": "0x005E0000",
+      "entropy": 7.9969,
+      "erased_fraction": 0.0042
+    },
+    {
+      "offset": 6225920,
+      "offset_hex": "0x005F0000",
+      "entropy": 7.997,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 6291456,
+      "offset_hex": "0x00600000",
+      "entropy": 7.9975,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 6356992,
+      "offset_hex": "0x00610000",
+      "entropy": 7.9975,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 6422528,
+      "offset_hex": "0x00620000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0036
+    },
+    {
+      "offset": 6488064,
+      "offset_hex": "0x00630000",
+      "entropy": 7.9974,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 6553600,
+      "offset_hex": "0x00640000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0036
+    },
+    {
+      "offset": 6619136,
+      "offset_hex": "0x00650000",
+      "entropy": 7.9969,
+      "erased_fraction": 0.0045
+    },
+    {
+      "offset": 6684672,
+      "offset_hex": "0x00660000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 6750208,
+      "offset_hex": "0x00670000",
+      "entropy": 7.9975,
+      "erased_fraction": 0.0041
+    },
+    {
+      "offset": 6815744,
+      "offset_hex": "0x00680000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 6881280,
+      "offset_hex": "0x00690000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.0044
+    },
+    {
+      "offset": 6946816,
+      "offset_hex": "0x006A0000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 7012352,
+      "offset_hex": "0x006B0000",
+      "entropy": 7.997,
+      "erased_fraction": 0.0041
+    },
+    {
+      "offset": 7077888,
+      "offset_hex": "0x006C0000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 7143424,
+      "offset_hex": "0x006D0000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0036
+    },
+    {
+      "offset": 7208960,
+      "offset_hex": "0x006E0000",
+      "entropy": 7.9976,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 7274496,
+      "offset_hex": "0x006F0000",
+      "entropy": 7.9975,
+      "erased_fraction": 0.0037
+    },
+    {
+      "offset": 7340032,
+      "offset_hex": "0x00700000",
+      "entropy": 7.9967,
+      "erased_fraction": 0.0035
+    },
+    {
+      "offset": 7405568,
+      "offset_hex": "0x00710000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.0041
+    },
+    {
+      "offset": 7471104,
+      "offset_hex": "0x00720000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0035
+    },
+    {
+      "offset": 7536640,
+      "offset_hex": "0x00730000",
+      "entropy": 7.9975,
+      "erased_fraction": 0.0037
+    },
+    {
+      "offset": 7602176,
+      "offset_hex": "0x00740000",
+      "entropy": 7.9976,
+      "erased_fraction": 0.0041
+    },
+    {
+      "offset": 7667712,
+      "offset_hex": "0x00750000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 7733248,
+      "offset_hex": "0x00760000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 7798784,
+      "offset_hex": "0x00770000",
+      "entropy": 7.997,
+      "erased_fraction": 0.0033
+    },
+    {
+      "offset": 7864320,
+      "offset_hex": "0x00780000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0043
+    },
+    {
+      "offset": 7929856,
+      "offset_hex": "0x00790000",
+      "entropy": 7.9968,
+      "erased_fraction": 0.0044
+    },
+    {
+      "offset": 7995392,
+      "offset_hex": "0x007A0000",
+      "entropy": 7.9968,
+      "erased_fraction": 0.0042
+    },
+    {
+      "offset": 8060928,
+      "offset_hex": "0x007B0000",
+      "entropy": 7.997,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 8126464,
+      "offset_hex": "0x007C0000",
+      "entropy": 7.997,
+      "erased_fraction": 0.0042
+    },
+    {
+      "offset": 8192000,
+      "offset_hex": "0x007D0000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0042
+    },
+    {
+      "offset": 8257536,
+      "offset_hex": "0x007E0000",
+      "entropy": 7.9974,
+      "erased_fraction": 0.0033
+    },
+    {
+      "offset": 8323072,
+      "offset_hex": "0x007F0000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0037
+    },
+    {
+      "offset": 8388608,
+      "offset_hex": "0x00800000",
+      "entropy": 7.9974,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 8454144,
+      "offset_hex": "0x00810000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 8519680,
+      "offset_hex": "0x00820000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 8585216,
+      "offset_hex": "0x00830000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.0034
+    },
+    {
+      "offset": 8650752,
+      "offset_hex": "0x00840000",
+      "entropy": 7.997,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 8716288,
+      "offset_hex": "0x00850000",
+      "entropy": 7.9977,
+      "erased_fraction": 0.0042
+    },
+    {
+      "offset": 8781824,
+      "offset_hex": "0x00860000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 8847360,
+      "offset_hex": "0x00870000",
+      "entropy": 7.997,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 8912896,
+      "offset_hex": "0x00880000",
+      "entropy": 7.9969,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 8978432,
+      "offset_hex": "0x00890000",
+      "entropy": 7.9968,
+      "erased_fraction": 0.0034
+    },
+    {
+      "offset": 9043968,
+      "offset_hex": "0x008A0000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 9109504,
+      "offset_hex": "0x008B0000",
+      "entropy": 7.9974,
+      "erased_fraction": 0.0045
+    },
+    {
+      "offset": 9175040,
+      "offset_hex": "0x008C0000",
+      "entropy": 7.9977,
+      "erased_fraction": 0.0042
+    },
+    {
+      "offset": 9240576,
+      "offset_hex": "0x008D0000",
+      "entropy": 7.9969,
+      "erased_fraction": 0.0043
+    },
+    {
+      "offset": 9306112,
+      "offset_hex": "0x008E0000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 9371648,
+      "offset_hex": "0x008F0000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0041
+    },
+    {
+      "offset": 9437184,
+      "offset_hex": "0x00900000",
+      "entropy": 7.9974,
+      "erased_fraction": 0.0045
+    },
+    {
+      "offset": 9502720,
+      "offset_hex": "0x00910000",
+      "entropy": 7.9978,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 9568256,
+      "offset_hex": "0x00920000",
+      "entropy": 7.9974,
+      "erased_fraction": 0.0035
+    },
+    {
+      "offset": 9633792,
+      "offset_hex": "0x00930000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0042
+    },
+    {
+      "offset": 9699328,
+      "offset_hex": "0x00940000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.0036
+    },
+    {
+      "offset": 9764864,
+      "offset_hex": "0x00950000",
+      "entropy": 7.9969,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 9830400,
+      "offset_hex": "0x00960000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 9895936,
+      "offset_hex": "0x00970000",
+      "entropy": 7.9975,
+      "erased_fraction": 0.0037
+    },
+    {
+      "offset": 9961472,
+      "offset_hex": "0x00980000",
+      "entropy": 7.9967,
+      "erased_fraction": 0.0037
+    },
+    {
+      "offset": 10027008,
+      "offset_hex": "0x00990000",
+      "entropy": 7.9964,
+      "erased_fraction": 0.0041
+    },
+    {
+      "offset": 10092544,
+      "offset_hex": "0x009A0000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 10158080,
+      "offset_hex": "0x009B0000",
+      "entropy": 7.997,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 10223616,
+      "offset_hex": "0x009C0000",
+      "entropy": 7.9976,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 10289152,
+      "offset_hex": "0x009D0000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 10354688,
+      "offset_hex": "0x009E0000",
+      "entropy": 7.9974,
+      "erased_fraction": 0.0035
+    },
+    {
+      "offset": 10420224,
+      "offset_hex": "0x009F0000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0036
+    },
+    {
+      "offset": 10485760,
+      "offset_hex": "0x00A00000",
+      "entropy": 7.9974,
+      "erased_fraction": 0.0036
+    },
+    {
+      "offset": 10551296,
+      "offset_hex": "0x00A10000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 10616832,
+      "offset_hex": "0x00A20000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 10682368,
+      "offset_hex": "0x00A30000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0041
+    },
+    {
+      "offset": 10747904,
+      "offset_hex": "0x00A40000",
+      "entropy": 7.9966,
+      "erased_fraction": 0.0035
+    },
+    {
+      "offset": 10813440,
+      "offset_hex": "0x00A50000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.0041
+    },
+    {
+      "offset": 10878976,
+      "offset_hex": "0x00A60000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 10944512,
+      "offset_hex": "0x00A70000",
+      "entropy": 7.997,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 11010048,
+      "offset_hex": "0x00A80000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 11075584,
+      "offset_hex": "0x00A90000",
+      "entropy": 7.9971,
+      "erased_fraction": 0.0038
+    },
+    {
+      "offset": 11141120,
+      "offset_hex": "0x00AA0000",
+      "entropy": 7.9967,
+      "erased_fraction": 0.0042
+    },
+    {
+      "offset": 11206656,
+      "offset_hex": "0x00AB0000",
+      "entropy": 7.9975,
+      "erased_fraction": 0.0042
+    },
+    {
+      "offset": 11272192,
+      "offset_hex": "0x00AC0000",
+      "entropy": 7.997,
+      "erased_fraction": 0.0037
+    },
+    {
+      "offset": 11337728,
+      "offset_hex": "0x00AD0000",
+      "entropy": 7.9972,
+      "erased_fraction": 0.0034
+    },
+    {
+      "offset": 11403264,
+      "offset_hex": "0x00AE0000",
+      "entropy": 7.997,
+      "erased_fraction": 0.0039
+    },
+    {
+      "offset": 11468800,
+      "offset_hex": "0x00AF0000",
+      "entropy": 7.9976,
+      "erased_fraction": 0.0036
+    },
+    {
+      "offset": 11534336,
+      "offset_hex": "0x00B00000",
+      "entropy": 7.9974,
+      "erased_fraction": 0.0041
+    },
+    {
+      "offset": 11599872,
+      "offset_hex": "0x00B10000",
+      "entropy": 7.9969,
+      "erased_fraction": 0.0042
+    },
+    {
+      "offset": 11665408,
+      "offset_hex": "0x00B20000",
+      "entropy": 7.9969,
+      "erased_fraction": 0.0036
+    },
+    {
+      "offset": 11730944,
+      "offset_hex": "0x00B30000",
+      "entropy": 7.9976,
+      "erased_fraction": 0.0036
+    },
+    {
+      "offset": 11796480,
+      "offset_hex": "0x00B40000",
+      "entropy": 7.9969,
+      "erased_fraction": 0.0041
+    },
+    {
+      "offset": 11862016,
+      "offset_hex": "0x00B50000",
+      "entropy": 7.9973,
+      "erased_fraction": 0.004
+    },
+    {
+      "offset": 11927552,
+      "offset_hex": "0x00B60000",
+      "entropy": 7.9968,
+      "erased_fraction": 0.0035
+    },
+    {
+      "offset": 11993088,
+      "offset_hex": "0x00B70000",
+      "entropy": 5.4664,
+      "erased_fraction": 0.4397
+    },
+    {
+      "offset": 12058624,
+      "offset_hex": "0x00B80000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 12124160,
+      "offset_hex": "0x00B90000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 12189696,
+      "offset_hex": "0x00BA0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 12255232,
+      "offset_hex": "0x00BB0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 12320768,
+      "offset_hex": "0x00BC0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 12386304,
+      "offset_hex": "0x00BD0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 12451840,
+      "offset_hex": "0x00BE0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 12517376,
+      "offset_hex": "0x00BF0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 12582912,
+      "offset_hex": "0x00C00000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 12648448,
+      "offset_hex": "0x00C10000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 12713984,
+      "offset_hex": "0x00C20000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 12779520,
+      "offset_hex": "0x00C30000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 12845056,
+      "offset_hex": "0x00C40000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 12910592,
+      "offset_hex": "0x00C50000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 12976128,
+      "offset_hex": "0x00C60000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 13041664,
+      "offset_hex": "0x00C70000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 13107200,
+      "offset_hex": "0x00C80000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 13172736,
+      "offset_hex": "0x00C90000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 13238272,
+      "offset_hex": "0x00CA0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 13303808,
+      "offset_hex": "0x00CB0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 13369344,
+      "offset_hex": "0x00CC0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 13434880,
+      "offset_hex": "0x00CD0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 13500416,
+      "offset_hex": "0x00CE0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 13565952,
+      "offset_hex": "0x00CF0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 13631488,
+      "offset_hex": "0x00D00000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 13697024,
+      "offset_hex": "0x00D10000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 13762560,
+      "offset_hex": "0x00D20000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 13828096,
+      "offset_hex": "0x00D30000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 13893632,
+      "offset_hex": "0x00D40000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 13959168,
+      "offset_hex": "0x00D50000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 14024704,
+      "offset_hex": "0x00D60000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 14090240,
+      "offset_hex": "0x00D70000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 14155776,
+      "offset_hex": "0x00D80000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 14221312,
+      "offset_hex": "0x00D90000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 14286848,
+      "offset_hex": "0x00DA0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 14352384,
+      "offset_hex": "0x00DB0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 14417920,
+      "offset_hex": "0x00DC0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 14483456,
+      "offset_hex": "0x00DD0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 14548992,
+      "offset_hex": "0x00DE0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 14614528,
+      "offset_hex": "0x00DF0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 14680064,
+      "offset_hex": "0x00E00000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 14745600,
+      "offset_hex": "0x00E10000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 14811136,
+      "offset_hex": "0x00E20000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 14876672,
+      "offset_hex": "0x00E30000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 14942208,
+      "offset_hex": "0x00E40000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 15007744,
+      "offset_hex": "0x00E50000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 15073280,
+      "offset_hex": "0x00E60000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 15138816,
+      "offset_hex": "0x00E70000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 15204352,
+      "offset_hex": "0x00E80000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 15269888,
+      "offset_hex": "0x00E90000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 15335424,
+      "offset_hex": "0x00EA0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 15400960,
+      "offset_hex": "0x00EB0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 15466496,
+      "offset_hex": "0x00EC0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 15532032,
+      "offset_hex": "0x00ED0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 15597568,
+      "offset_hex": "0x00EE0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 15663104,
+      "offset_hex": "0x00EF0000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 15728640,
+      "offset_hex": "0x00F00000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 15794176,
+      "offset_hex": "0x00F10000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 15859712,
+      "offset_hex": "0x00F20000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 15925248,
+      "offset_hex": "0x00F30000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 15990784,
+      "offset_hex": "0x00F40000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 16056320,
+      "offset_hex": "0x00F50000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 16121856,
+      "offset_hex": "0x00F60000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 16187392,
+      "offset_hex": "0x00F70000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 16252928,
+      "offset_hex": "0x00F80000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 16318464,
+      "offset_hex": "0x00F90000",
+      "entropy": -0.0,
+      "erased_fraction": 1.0
+    },
+    {
+      "offset": 16384000,
+      "offset_hex": "0x00FA0000",
+      "entropy": 3.8023,
+      "erased_fraction": 0.5973
+    },
+    {
+      "offset": 16449536,
+      "offset_hex": "0x00FB0000",
+      "entropy": 7.3685,
+      "erased_fraction": 0.0121
+    },
+    {
+      "offset": 16515072,
+      "offset_hex": "0x00FC0000",
+      "entropy": 0.0031,
+      "erased_fraction": 0.9998
+    },
+    {
+      "offset": 16580608,
+      "offset_hex": "0x00FD0000",
+      "entropy": 0.0031,
+      "erased_fraction": 0.9998
+    },
+    {
+      "offset": 16646144,
+      "offset_hex": "0x00FE0000",
+      "entropy": 0.0031,
+      "erased_fraction": 0.9998
+    },
+    {
+      "offset": 16711680,
+      "offset_hex": "0x00FF0000",
+      "entropy": 0.0031,
+      "erased_fraction": 0.9998
+    }
+  ],
+  "decompiled": {
+    "present": true,
+    "size_chars": 1001641,
+    "ghidra_named_function_count": 787,
+    "term_occurrences": {
+      "low_level_arm": 52,
+      "cryptography_terms": 0,
+      "network_terms": 0,
+      "memory_operations": 0
+    },
+    "limits": "Textual markers are not a call graph, provenance proof, or vulnerability confirmation."
+  },
+  "findings": [
+    {
+      "id": "FW-01",
+      "title": "Partition map established",
+      "status": "confirmed",
+      "priority": "Informational",
+      "evidence": "7 region(s) recognized from boot log.",
+      "interpretation": "Flash layout is an input to deeper component analysis.",
+      "next_step": "Cross-check with /proc/mtd or DTS on an authorized device."
+    },
+    {
+      "id": "FW-02",
+      "title": "FIT payload signature verification succeeded",
+      "status": "confirmed",
+      "priority": "Informational",
+      "evidence": "2 image payload signature(s) validate with an embedded public key.",
+      "interpretation": "Verifies signatures on these payload bytes only; not hardware root-of-trust enforcement.",
+      "next_step": "Inspect boot policy and key provisioning on a lab device."
+    },
+    {
+      "id": "FW-04",
+      "title": "Encrypted filesystem initialization observed",
+      "status": "confirmed_from_log",
+      "priority": "Informational",
+      "evidence": "Boot log reports dm-crypt for: root, app.",
+      "interpretation": "A high-entropy region alone would not prove encryption; boot log supports the claim.",
+      "next_step": "Inspect mapper configuration on an authorized device if needed."
+    },
+    {
+      "id": "FW-05",
+      "title": "CRC-valid obsolete JFFS2 records survive",
+      "status": "confirmed",
+      "priority": "Research opportunity",
+      "evidence": "341 obsolete inode/dirent node(s) have validated CRCs.",
+      "interpretation": "Raw flash data-remanence is measurable; no sensitive content was extracted here.",
+      "next_step": "Compare reproducible pre/post-reset flash images using synthetic test data."
+    },
+    {
+      "id": "FW-06",
+      "title": "Persistent JFFS2 directory metadata recovered",
+      "status": "confirmed",
+      "priority": "Review",
+      "evidence": "7 active directory path(s), 5 with security-relevant names.",
+      "interpretation": "Names alone do not establish plaintext secrets or an exploit.",
+      "next_step": "Audit whether sensitive persistent files are encrypted and integrity-protected independently."
+    },
+    {
+      "id": "FW-11",
+      "title": "Distinct configuration storage protection boundary",
+      "status": "confirmed_from_log",
+      "priority": "Research opportunity",
+      "evidence": "Boot log mounts configuration as JFFS2 while root/application mount through dm-crypt and dm-verity; JFFS2 names are recovered directly.",
+      "interpretation": "This establishes a different storage path, not that key-named contents are unencrypted or tamperable.",
+      "next_step": "Test reset/OTA data lifecycle and application-layer protection using synthetic information."
+    },
+    {
+      "id": "FW-12",
+      "title": "Kernel FIT signature matches serial boot log",
+      "status": "confirmed",
+      "priority": "Informational",
+      "evidence": "Boot log signature bytes have the same SHA-256 fingerprint as a signature contained in the flash FIT.",
+      "interpretation": "Strong artifact-to-boot-trace linkage, but still not proof of complete device trust-policy enforcement.",
+      "next_step": "Capture a clean baseline boot to confirm signature and environment repeatability."
+    },
+    {
+      "id": "FW-13",
+      "title": "FIT timestamp and U-Boot created date differ",
+      "status": "confirmed",
+      "priority": "Research opportunity",
+      "evidence": "FIT root timestamp is 2025-09-06 01:27:05 UTC; U-Boot printed 2025-10-09   7:54:59 UTC; kernel signature fingerprint matches.",
+      "interpretation": "These fields can have different provenance. No tampering or bypass has been established.",
+      "next_step": "Inspect the U-Boot FIT parsing path and capture a second trusted boot transcript."
+    },
+    {
+      "id": "FW-14",
+      "title": "Opaque high-entropy device-tree payload",
+      "status": "confirmed",
+      "priority": "Review",
+      "evidence": "A FIT subimage named for the device tree does not begin with native FDT magic and has high sample entropy.",
+      "interpretation": "Compression, encryption, or a proprietary wrapper may explain this; high entropy alone is insufficient.",
+      "next_step": "Analyze boot-time payload transformation or vendor image format without assuming decryption keys."
+    },
+    {
+      "id": "FW-07",
+      "title": "Interactive serial boot commands appear in boot log",
+      "status": "confirmed_from_log",
+      "priority": "Review",
+      "evidence": "Operator-entered U-Boot commands are visible.",
+      "interpretation": "UART access is not proof of the runtime-memory-disclosure CVE or a secure-boot bypass.",
+      "next_step": "Correlate actual firmware version and perform authorized device-level access-control tests."
+    },
+    {
+      "id": "FW-08",
+      "title": "Early entropy-readiness warnings",
+      "status": "confirmed_from_log",
+      "priority": "Review",
+      "evidence": "Boot log contains uninitialized urandom reads.",
+      "interpretation": "No conclusion about predictable keys can be drawn without runtime entropy testing.",
+      "next_step": "Check random initialization chronology on a test device."
+    },
+    {
+      "id": "FW-09",
+      "title": "RTC-derived boot timestamp recorded",
+      "status": "confirmed_from_log",
+      "priority": "Informational",
+      "evidence": "System clock was initialized from RTC at 2023-06-25T07:36:09.",
+      "interpretation": "Clock correctness and security consequences cannot be inferred from one boot log.",
+      "next_step": "Compare with trusted NTP and persistent event logs."
+    },
+    {
+      "id": "FW-10",
+      "title": "Decompiler text inventory completed",
+      "status": "confirmed",
+      "priority": "Informational",
+      "evidence": "787 distinct Ghidra-style FUN symbols in supplied text.",
+      "interpretation": "Textual decompilation does not prove full application coverage.",
+      "next_step": "Determine which executable was decompiled, its load address, and segment boundaries."
+    }
+  ],
+  "limitations": [
+    "Offline static analysis only: no live hardware, network interaction, exploit, or dynamic behavioral testing.",
+    "Encrypted/compressed components are not automatically decrypted or unpacked; entropy is not encryption proof.",
+    "CRC-valid obsolete flash records are not proof that credentials or keys are exposed.",
+    "Recognizing UART / bootloader commands does not reproduce any CVE.",
+    "Unknown partition layouts and vendor versions are not guessed. Partition heuristics are explicitly labeled.",
+    "FIT verification covers the extracted image payload signature under recovered public keys, not all trust-chain stages.",
+    "No LLM or external intelligence is used: novel CVEs and remediation effectiveness cannot be inferred."
+  ]
+}

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FirmwareLens</title>
+  <style>
+    :root { font-family: Arial, Helvetica, sans-serif; color: #202124; background: #f7f7f7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-size: 14px; line-height: 1.5; }
+    main { max-width: 940px; margin: 36px auto 64px; padding: 0 20px; }
+    h1 { margin: 0 0 4px; font-size: 26px; font-weight: 600; }
+    h2 { margin: 0 0 16px; font-size: 18px; }
+    h3 { margin: 0 0 12px; font-size: 15px; }
+    p { margin: 7px 0 14px; }
+    .subtle { color: #60656b; }
+    .small { font-size: 12px; }
+    .panel { background: white; border: 1px solid #ddd; border-radius: 5px; padding: 22px; margin-top: 24px; }
+    label { display: block; font-weight: 600; margin: 14px 0 6px; }
+    input[type="file"] { width: 100%; max-width: 510px; font: inherit; padding: 8px; border: 1px solid #ccc; background: #fff; }
+    button { font: inherit; padding: 9px 16px; color: white; background: #2d5b87; border: 1px solid #2d5b87; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #23496e; }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .secondary { color: #333; background: #fff; border-color: #bbb; }
+    .secondary:hover { background: #eee; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+    .status { margin-top: 12px; color: #555; }
+    .error { color: #a11; border-left: 3px solid #a11; background: #fff7f7; padding: 10px; margin-top: 12px; }
+    [hidden] { display: none !important; }
+    .summary { display: flex; flex-wrap: wrap; gap: 25px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 12px 0; margin: 20px 0; }
+    .summary > div { min-width: 120px; }
+    .summary strong { display: block; font-size: 19px; font-weight: 600; }
+    .summary span { color: #666; font-size: 12px; }
+    code, pre, .mono { font-family: Consolas, 'Liberation Mono', monospace; font-size: 12px; overflow-wrap: anywhere; }
+    pre { white-space: pre-wrap; word-break: break-word; background: #f7f7f7; border: 1px solid #eee; padding: 12px; overflow: auto; max-height: 380px; }
+    .hash { margin: 5px 0; }
+    .entry { padding: 12px 0; border-bottom: 1px solid #eee; }
+    .entry:last-child { border: 0; }
+    .entry > summary { cursor: pointer; font-weight: 600; }
+    .entry p { padding-left: 15px; margin-bottom: 8px; }
+    .tag { color: #666; font-weight: normal; font-size: 12px; margin-left: 5px; }
+    details.more { border-top: 1px solid #e5e5e5; padding: 14px 0; }
+    details.more > summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+    details.more > div { padding-top: 12px; }
+    details.optional { margin-top: 14px; }
+    details.optional > summary { cursor: pointer; }
+    .tablewrap { overflow-x: auto; width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; border-bottom: 1px solid #e5e5e5; padding: 9px 8px; vertical-align: top; white-space: nowrap; }
+    th { background: #f5f5f5; font-weight: 600; }
+    .note { color: #60656b; font-size: 12px; }
+    footer { margin-top: 25px; color: #777; font-size: 12px; }
+    @media (max-width: 580px) { main { padding: 0 12px; margin-top: 22px; } .panel { padding: 15px; } .summary { gap: 12px; } .summary > div { width: calc(50% - 8px); min-width: 0; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>FirmwareLens</h1>
+    <p class="subtle">Firmware analysis tool. Runs locally and does not modify the uploaded image.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="upload-title">
+    <h2 id="upload-title">Select firmware</h2>
+    <form id="upload">
+      <label for="firmware">Binary dump</label>
+      <input id="firmware" name="firmware" type="file" accept=".bin,.img,.rom,.fw,.dump,application/octet-stream" required>
+      <p class="note">Required. Maximum 512 MiB.</p>
+      <details class="optional">
+        <summary>Additional files (optional)</summary>
+        <label for="bootlog">Boot log</label>
+        <input id="bootlog" name="bootlog" type="file" accept=".txt,.log,text/plain">
+        <label for="decompiled">Decompiled C</label>
+        <input id="decompiled" name="decompiled" type="file" accept=".c,.txt,text/plain">
+      </details>
+      <div class="actions"><button id="analyze" type="submit">Analyze firmware</button></div>
+    </form>
+    <div id="busy" class="status" role="status" aria-live="polite" hidden>Analyzing file…</div>
+    <div id="error" class="error" role="alert" hidden></div>
+  </section>
+
+  <section id="results" class="panel" aria-labelledby="results-title" hidden>
+    <h2 id="results-title">Results</h2>
+    <div id="filename"></div>
+    <p class="hash small subtle">SHA-256: <span id="sha" class="mono"></span></p>
+    <div class="summary">
+      <div><strong id="size">–</strong><span>Image size</span></div>
+      <div><strong id="verified">–</strong><span>Verified FIT signatures</span></div>
+      <div><strong id="nodes">–</strong><span>JFFS2 nodes</span></div>
+      <div><strong id="old">–</strong><span>Obsolete valid records</span></div>
+    </div>
+    <div class="actions">
+      <button type="button" id="downloadmd">Download report</button>
+      <button type="button" id="downloadjson" class="secondary">JSON</button>
+      <button type="button" id="downloadzip" class="secondary">ZIP</button>
+    </div>
+    <p class="note">Reports contain evidence and metadata, not the original firmware or recovered file contents.</p>
+
+    <h3 style="margin-top:30px">Findings <span id="findingcount" class="tag"></span></h3>
+    <p class="note">Click a finding to read the evidence, interpretation and suggested next step.</p>
+    <div id="findinglist"></div>
+
+    <h3 style="margin-top:30px">Technical details</h3>
+    <details class="more"><summary>Partitions</summary><div><p class="note" id="partnote"></p><div id="partitionlist"></div></div></details>
+    <details class="more"><summary>Detected formats</summary><div><div id="magiclist"></div><p class="note">Format signatures are candidates; false positives are possible.</p></div></details>
+    <details class="more"><summary>FIT images and public keys</summary><div><div id="fitlist"></div><h3>Public keys</h3><div id="keylist"></div><p class="note">Signature verification does not establish that hardware enforces secure boot.</p></div></details>
+    <details class="more"><summary>JFFS2 data</summary><div><p id="jffssummary" class="subtle"></p><div id="jffscounts"></div><h3>File metadata</h3><div id="jffsfiles"></div><h3>Older directory entries</h3><p id="jffshistory"></p><p class="note">Obsolete records do not by themselves prove that credentials were exposed.</p></div></details>
+    <details class="more"><summary>Boot log and decompiled code</summary><div><h3>Boot log</h3><pre id="bootfacts"></pre><h3>Code inventory</h3><pre id="codefacts"></pre></div></details>
+    <details class="more"><summary>Limitations</summary><div id="limits"></div></details>
+  </section>
+
+  <footer>Local, read-only analysis. Results are not proof of an exploitable vulnerability.</footer>
+</main>
+<script>
+'use strict';
+const el = (id) => document.getElementById(id);
+const escapeHtml = (value) => String(value == null ? '–' : value)
+  .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+  .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+const pretty = (num) => Number(num).toLocaleString('en-US');
+let current = null;
+let markdown = '';
+let archive = '';
+
+function makeTable(columns, rows) {
+  if (!rows.length) return '<p class="subtle">No records found.</p>';
+  const header = columns.map(col => '<th>' + escapeHtml(col) + '</th>').join('');
+  const body = rows.map(row => '<tr>' + row.map(value => '<td>' + escapeHtml(value) + '</td>').join('') + '</tr>').join('');
+  return '<div class="tablewrap"><table><thead><tr>' + header + '</tr></thead><tbody>' + body + '</tbody></table></div>';
+}
+
+function render(r) {
+  current = r;
+  el('results').hidden = false;
+  el('filename').textContent = r.image.filename;
+  el('sha').textContent = r.image.sha256;
+  el('size').textContent = r.image.size_mib + ' MiB';
+  el('verified').textContent = pretty(r.fit.fit_images.reduce((sum, fit) =>
+    sum + fit.images.filter(img => img.signature_status === 'verified').length, 0));
+  el('nodes').textContent = pretty(r.jffs2.node_total);
+  el('old').textContent = pretty(r.jffs2.crc_valid_obsolete_data_records);
+  el('findingcount').textContent = '(' + r.findings.length + ')';
+
+  el('findinglist').innerHTML = r.findings.length ? r.findings.map((f, index) =>
+    '<details class="entry"' + (index === 0 ? ' open' : '') + '>' +
+    '<summary>' + escapeHtml(f.title) + ' <span class="tag">' + escapeHtml(f.status.replaceAll('_', ' ')) + '</span></summary>' +
+    '<p><b>Evidence:</b> ' + escapeHtml(f.evidence) + '</p>' +
+    '<p><b>Meaning:</b> ' + escapeHtml(f.interpretation) + '</p>' +
+    '<p><b>Next step:</b> ' + escapeHtml(f.next_step) + '</p>' +
+    '</details>').join('') : '<p class="subtle">No findings detected. This does not mean the firmware is secure.</p>';
+  el('partnote').textContent = r.image.partition_source_note;
+  el('partitionlist').innerHTML = makeTable(
+    ['Name', 'Start', 'End', 'KiB', 'Entropy', 'Source'],
+    r.partitions.map(p => [p.name, p.offset_hex, p.end_hex, p.size_kib, p.entropy, p.source]));
+  el('magiclist').innerHTML = makeTable(
+    ['Format', 'Hits', 'Offsets'],
+    r.magic.map(m => [m.format, m.count, m.first_offsets.slice(0, 5).join(', ')]));
+  el('fitlist').innerHTML = r.fit.fit_images.length ? r.fit.fit_images.map(f =>
+    '<h3>FIT at ' + escapeHtml(f.offset_hex) + '</h3><p class="note">' +
+    pretty(f.container_size) + ' bytes · ' + escapeHtml(f.timestamp_utc || 'No timestamp') + '</p>' +
+    makeTable(['Image', 'Bytes', 'Entropy', 'Signature', 'SHA-256'],
+      f.images.map(img => [img.name, pretty(img.size), img.entropy, img.signature_status, img.sha256]))
+    ).join('') : '<p class="subtle">No parseable FIT images found.</p>';
+  el('keylist').innerHTML = makeTable(
+    ['Offset', 'Path', 'RSA bits', 'Exponent', 'Fingerprint'],
+    r.fit.public_keys.map(key => [key.fdt_offset, key.node, key.modulus_bits, key.exponent, key.public_key_fingerprint]));
+  el('jffssummary').textContent = 'Total nodes: ' + pretty(r.jffs2.node_total) +
+    ' · CRC valid: ' + pretty(r.jffs2.crc_valid_count) +
+    ' · Obsolete CRC-valid records: ' + pretty(r.jffs2.crc_valid_obsolete_data_records);
+  el('jffscounts').innerHTML = makeTable(['Node type', 'Obsolete', 'Count'],
+    r.jffs2.node_counts.map(n => [n.kind, n.obsolete ? 'Yes' : 'No', n.count]));
+  el('jffsfiles').innerHTML = makeTable(['Path', 'Inode', 'Size (approx.)', 'Indicators'],
+    r.jffs2.files.map(f => [f.path, f.inode, f.size || 0, f.filename_keyword_indicators.join(', ')]));
+  el('jffshistory').textContent = r.jffs2.historical_names.length ?
+    r.jffs2.historical_names.join(' · ') : 'None found.';
+  el('bootfacts').textContent = r.bootlog.present ? JSON.stringify(r.bootlog.facts, null, 2) : 'No boot log supplied.';
+  el('codefacts').textContent = r.decompiled.present ? JSON.stringify(r.decompiled, null, 2) : 'No decompiled C supplied.';
+  el('limits').innerHTML = r.limitations.map(t => '<p>' + escapeHtml(t) + '</p>').join('');
+}
+
+function download(filename, data, mime) {
+  const url = URL.createObjectURL(new Blob([data], {type: mime}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+el('downloadmd').addEventListener('click', () => download('firmware_findings.md', markdown, 'text/markdown'));
+el('downloadjson').addEventListener('click', () => download('firmware_results.json', JSON.stringify(current, null, 2), 'application/json'));
+el('downloadzip').addEventListener('click', () => {
+  const bytes = atob(archive);
+  const output = new Uint8Array(bytes.length);
+  for (let i = 0; i < bytes.length; i++) output[i] = bytes.charCodeAt(i);
+  download('FirmwareLens_Report.zip', output, 'application/zip');
+});
+
+el('upload').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const firmware = el('firmware').files[0];
+  if (!firmware) return;
+  const error = el('error');
+  const busy = el('busy');
+  error.hidden = true;
+  if (firmware.size > 512 * 1024 * 1024) {
+    error.textContent = 'File is larger than 512 MiB.';
+    error.hidden = false;
+    return;
+  }
+  el('analyze').disabled = true;
+  busy.hidden = false;
+  try {
+    const response = await fetch('/api/analyze', {method: 'POST', body: new FormData(event.target)});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Could not analyze the file.');
+    markdown = data.markdown;
+    archive = data.zip_base64;
+    render(data.report);
+    el('results').scrollIntoView({behavior: 'smooth', block: 'start'});
+  } catch (err) {
+    error.textContent = 'Analysis failed: ' + err.message;
+    error.hidden = false;
+  } finally {
+    el('analyze').disabled = false;
+    busy.hidden = true;
+  }
+});
+</script>
+</body>
+</html>
